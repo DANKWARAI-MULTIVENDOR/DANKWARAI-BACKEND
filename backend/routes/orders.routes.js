@@ -1587,7 +1587,9 @@ router.get(
          o.*,
          u.name AS buyer_name,
          u.pi_username,
-         oi.product_name AS name,
+v.name AS vendor_name,
+v.pi_username AS vendor_pi_username,
+oi.product_name AS name,
          oi.product_id,
          oi.vendor_id,
          oi.quantity,
@@ -1601,6 +1603,8 @@ router.get(
          ON oi.order_id=o.id
        LEFT JOIN products p
          ON p.id=oi.product_id
+         LEFT JOIN users v
+  ON v.id = COALESCE(oi.vendor_id, o.vendor_id)
        ORDER BY o.id DESC, oi.id ASC`,
       (err, rows) => {
 

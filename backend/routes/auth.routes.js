@@ -1011,10 +1011,11 @@ router.post(
       =================================================== */
 
       db.query(
-
-        `UPDATE users SET
-          vendor_status='pending',
-          business_name=?,
+        
+          `UPDATE users SET
+  name=?,
+  vendor_status='pending',
+  business_name=?,
           business_phone=?,
           business_location=?,
           business_description=?,
@@ -1036,9 +1037,9 @@ router.post(
           vendor_rejection_reason=NULL
          WHERE id=?`,
 
-        [
-
-          business_name.trim(),
+          [
+  name.trim(),
+  business_name.trim(),
 
           business_phone?.trim() ||
             null,

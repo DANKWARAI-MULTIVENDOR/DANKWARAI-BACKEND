@@ -1455,6 +1455,10 @@ ON orders (buyer_confirmed_at);
 
 
 ALTER TABLE users
+MODIFY COLUMN profile_image LONGTEXT NULL;
+
+
+ALTER TABLE users
 ADD COLUMN admin_share_percent DECIMAL(5,2) NOT NULL DEFAULT 0.00
 AFTER admin_level;
 

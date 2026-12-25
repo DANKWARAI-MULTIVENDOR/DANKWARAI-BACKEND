@@ -381,6 +381,7 @@ router.get(
       SELECT
         id,
         name,
+        profile_image,
         email,
         role,
         status,
@@ -449,6 +450,7 @@ router.get(
       SELECT
         id,
         name,
+        profile_image,
         email,
         role,
         status,
